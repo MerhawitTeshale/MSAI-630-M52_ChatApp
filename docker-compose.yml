@@ -1,0 +1,19 @@
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend:/app
+      - chatapp-db:/app/data
+    environment:
+      - DATABASE_URL=sqlite+aiosqlite:///./data/chatapp.db
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      - OPENAI_MODEL=${OPENAI_MODEL:-gpt-3.5-turbo}
+      - DEBUG=${DEBUG:-false}
+    restart: unless-stopped
+
+volumes:
+  chatapp-db:
