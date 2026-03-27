@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MSAI-630 ChatApp</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <!-- Login Screen -->
+  <div id="login-screen" class="screen">
+    <div class="login-card">
+      <div class="app-logo">💬</div>
+      <h1 class="app-title">MSAI-630 ChatApp</h1>
+      <p class="app-subtitle">AI-powered collaborative chat</p>
+      <form id="login-form">
+        <div class="form-group">
+          <label for="username-input">Choose a username</label>
+          <input
+            id="username-input"
+            type="text"
+            placeholder="e.g. alice"
+            autocomplete="off"
+            maxlength="50"
+            required
+          />
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Join Chat</button>
+        <p class="login-hint">No account needed — just pick a name!</p>
+      </form>
+    </div>
+  </div>
+
+  <!-- Chat Screen -->
+  <div id="chat-screen" class="screen hidden">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <span class="sidebar-logo">💬</span>
+        <span class="sidebar-title">ChatApp</span>
+      </div>
+      <div class="sidebar-section-label">ROOMS</div>
+      <ul id="room-list" class="room-list"></ul>
+      <div class="sidebar-footer">
+        <div id="current-user-badge" class="user-badge"></div>
+        <button id="logout-btn" class="btn btn-ghost btn-sm" title="Logout">⏻</button>
+      </div>
+    </aside>
+
+    <!-- Main Chat Area -->
+    <main class="chat-main">
+      <header class="chat-header">
+        <div class="chat-header-left">
+          <span id="room-name-header" class="room-name"># general</span>
+          <span id="room-desc-header" class="room-desc"></span>
+        </div>
+        <div class="chat-header-right">
+          <span id="online-count" class="online-count" title="Active users in this room"></span>
+          <span class="ai-badge" title="Type @ai to ask the AI assistant">🤖 AI</span>
+        </div>
+      </header>
+
+      <div id="messages-container" class="messages-container">
+        <div id="messages-list" class="messages-list"></div>
+      </div>
+
+      <footer class="chat-footer">
+        <form id="message-form" class="message-form">
+          <input
+            id="message-input"
+            class="message-input"
+            type="text"
+            placeholder="Type a message… (use @ai to ask the AI assistant)"
+            autocomplete="off"
+            maxlength="2000"
+          />
+          <button type="submit" class="btn btn-primary send-btn" title="Send">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+              <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
+            </svg>
+          </button>
+        </form>
+        <p class="footer-hint">Tip: Start your message with <code>@ai</code> to get a response from the AI assistant.</p>
+      </footer>
+    </main>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
